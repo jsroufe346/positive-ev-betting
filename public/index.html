@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Positive EV | Moneyline Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div class="wrap"><span class="eyebrow">MONEYLINE LAB</span><h1>Find the edge, understand the risk.</h1><p>Explore estimated value in upcoming US sports moneylines.</p></div></header>
+  <main class="wrap">
+    <aside class="notice"><strong>Estimates, not guarantees.</strong> Consensus is based on sportsbook prices, not an independent model. Odds can be stale, limits and settlement rules vary, and gambling carries risk. Tie/push probability, fees and taxes are not modeled.</aside>
+    <section>
+      <div class="section-title"><div><span class="eyebrow">01 / MARKET SCAN</span><h2>Explore moneylines</h2></div></div>
+      <form id="load-form" class="controls">
+        <label>League<select id="sport"><option value="americanfootball_nfl">NFL</option><option value="basketball_nba">NBA</option><option value="baseball_mlb">MLB</option><option value="icehockey_nhl">NHL</option></select></label>
+        <button id="load" type="submit">Load odds</button>
+      </form>
+      <p class="muted">Each load uses provider credits. Only upcoming, complete two-outcome markets are shown. Each offer is compared with at least two other books. Displayed American odds are rounded; calculations use the provider's decimal odds. Hover over the reference count for quote times.</p>
+      <p id="load-status" role="status" aria-live="polite">Load a league to see available games.</p>
+      <div id="games"></div>
+    </section>
+    <section>
+      <span class="eyebrow">02 / YOUR BET</span><h2>Evaluate an offered price</h2>
+      <p class="muted">Load a league above, select the game and side, and enter the odds you've been offered. A fresh load fetches the latest available prices.</p>
+      <form id="custom-form" class="grid">
+        <label>Game<select id="event" required><option value="">Load odds first</option></select></label>
+        <label>Selection<select id="team" required><option value="">Select a game</option></select></label>
+        <label>Offering sportsbook<select id="book" required><option value="">Select a game</option></select></label>
+        <label>American odds<input id="custom-odds" type="number" step="1" placeholder="-110 or +150" required></label>
+        <label>Stake ($)<input id="custom-stake" type="number" min="0.01" step="0.01" value="100" required></label>
+        <button type="submit">Evaluate bet</button>
+      </form>
+      <p class="muted">Choose “Outside reference books” only if your offering book is not listed. Otherwise its own price could bias the estimate.</p>
+      <div id="custom-result" class="result" aria-live="polite"></div>
+    </section>
+    <section>
+      <span class="eyebrow">03 / INDEPENDENT ESTIMATE</span><h2>Calculate with your own probability</h2>
+      <p class="muted">Already have a model or probability estimate? Calculate without an API key.</p>
+      <form id="manual-form" class="grid">
+        <label>Win probability (%)<input id="probability" type="number" min="0" max="100" step="any" placeholder="55" required></label>
+        <label>American odds<input id="manual-odds" type="number" step="1" placeholder="-110 or +150" required></label>
+        <label>Stake ($)<input id="manual-stake" type="number" min="0.01" step="0.01" value="100" required></label>
+        <button type="submit">Calculate</button>
+      </form>
+      <div id="manual-result" class="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap">For informational purposes only. No bets are placed or tracked.</footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
