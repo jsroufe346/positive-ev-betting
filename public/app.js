@@ -1,4 +1,4 @@
-import { americanToDecimal, evaluate, validBooks, consensus } from '/calculations.js';
+import { americanToDecimal, evaluate, validBooks, consensus, parlayProbability } from '/calculations.js';
 
 const $ = id => document.getElementById(id);
 let events = [];
@@ -147,3 +147,54 @@ $('manual-form').addEventListener('submit', e => {
     $('manual-result').replaceChildren(element('span', error.message, 'error'));
   }
 });
+
+function updateLegs() {
+  const legs = [...$('parlay-legs').children];
+  legs.forEach((leg, index) => {
+    leg.querySelector('.leg-label').textContent = `Leg ${index + 1} win probability (%)`;
+    const remove = leg.querySelector('button');
+    remove.disabled = legs.length <= 2;
+    remove.setAttribute('aria-label', `Remove leg ${index + 1}`);
+  });
+  $('parlay-result').replaceChildren();
+}
+function addLeg() {
+  const leg = element('div', '', 'parlay-leg');
+  const label = document.createElement('label');
+  label.append(element('span', '', 'leg-label'));
+  const input = document.createElement('input');
+  input.type = 'number';
+  input.min = '0';
+  input.max = '100';
+  input.step = 'any';
+  input.placeholder = 'e.g. 55';
+  input.required = true;
+  label.append(input);
+  const remove = element('button', 'Remove', 'secondary');
+  remove.type = 'button';
+  remove.addEventListener('click', () => {
+    leg.remove();
+    updateLegs();
+  });
+  leg.append(label, remove);
+  $('parlay-legs').append(leg);
+  updateLegs();
+}
+$('add-leg').addEventListener('click', addLeg);
+$('parlay-form').addEventListener('input', () => $('parlay-result').replaceChildren());
+$('parlay-form').addEventListener('submit', e => {
+  e.preventDefault();
+  try {
+    const probabilities = [...$('parlay-legs').querySelectorAll('input')].map(input => input.value === '' ? NaN : Number(input.value) / 100);
+    const chance = parlayProbability(probabilities);
+    const formatted = chance > 0 && chance < 0.0001 ? '<0.01%' : pct(chance);
+    $('parlay-result').replaceChildren(
+      element('strong', `Estimated chance all legs win: ${formatted}`),
+      element('div', 'Based on your estimates and independent legs; correlated bets may differ substantially.', 'muted')
+    );
+  } catch (error) {
+    $('parlay-result').replaceChildren(element('span', error.message, 'error'));
+  }
+});
+addLeg();
+addLeg();

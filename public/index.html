@@ -45,6 +45,19 @@
       </form>
       <div id="manual-result" class="result" aria-live="polite"></div>
     </section>
+    <section>
+      <span class="eyebrow">04 / PARLAY BUILDER</span><h2>Estimate a parlay's chance</h2>
+      <p class="muted">Enter your estimated win probability for each leg, not the American odds. Add at least two legs. No API key is needed.</p>
+      <p class="notice"><strong>Assumes independent legs.</strong> Multiplying probabilities is not reliable for correlated bets, such as same-game parlays. The estimate assumes every leg must win and does not model pushes or voids.</p>
+      <form id="parlay-form">
+        <div id="parlay-legs"></div>
+        <div class="controls">
+          <button type="button" id="add-leg" class="secondary">Add leg</button>
+          <button type="submit">Calculate chance</button>
+        </div>
+      </form>
+      <div id="parlay-result" class="result" aria-live="polite"></div>
+    </section>
   </main>
   <footer class="wrap">For informational purposes only. No bets are placed or tracked.</footer>
   <script type="module" src="/app.js"></script>

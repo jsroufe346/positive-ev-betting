@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { americanToDecimal, evaluate, validBooks, consensus } from '../lib/calculations.js';
+import { americanToDecimal, evaluate, validBooks, consensus, parlayProbability } from '../lib/calculations.js';
 
 test('American odds, expected profit and ROI', () => {
   assert.equal(americanToDecimal(150), 2.5);
@@ -13,6 +13,19 @@ test('American odds, expected profit and ROI', () => {
   assert.ok(Math.abs(result.breakEven - 11 / 21) < 1e-12);
   assert.throws(() => evaluate(1.01, 2, 100));
   assert.throws(() => evaluate(0.5, 2, 0));
+});
+
+test('parlay chance multiplies independent leg probabilities', () => {
+  assert.equal(parlayProbability([0.5, 0.5]), 0.25);
+  assert.ok(Math.abs(parlayProbability([0.8, 0.6, 0.5]) - 0.24) < 1e-12);
+  assert.equal(parlayProbability([0, 1]), 0);
+  assert.equal(parlayProbability([1, 1]), 1);
+});
+
+test('parlay chance rejects missing and invalid leg probabilities', () => {
+  for (const probabilities of [[], [0.5], [0.5, NaN], [0.5, -0.01], [0.5, 1.01], [0.5, Infinity]]) {
+    assert.throws(() => parlayProbability(probabilities));
+  }
 });
 
 const book = (key, home, away) => ({
